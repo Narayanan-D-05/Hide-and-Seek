@@ -1,0 +1,12 @@
+{
+  "room": "0x5b87233eD0abdf19F5aE306624A2ab57b966Dadd",
+  "stakeEachWei": "1000000000000000",
+  "players": [
+    "0x744E61973492d7ee639e470da3C1d69863C919C1",
+    "0x16b5199064C5B353fe2B41044D2EC65a0992B99E",
+    "0x345D0C368346949F9fd59543422624f5C0F2117D"
+  ],
+  "stuckSinceTimestamp": 1797002616,
+  "cancelStalledAfter": 1797175416,
+  "cancelStalledAfterUTC": "2026-12-13T15:23:36.000Z"
+}

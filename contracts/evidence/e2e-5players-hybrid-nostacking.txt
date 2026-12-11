@@ -1,0 +1,63 @@
+[18:16:58] factory 0x6a0f6B2BaeE8c3b924CEEc9e965b4Df493f3fe49 wallets [
+  '0xd576a72F8eC4c08daF517c6E5e924b35F58C40a9',
+  '0x5A56e0C4c46d89896Cc56155c7ca9E1cc2Aee0A7',
+  '0xc73DA6d90Eb313A5556a002a34adA57dec17694e',
+  '0xA4E8176d7E4796273721Ce68F3d55a76aD249130',
+  '0x293aD26a9eee3Dc705aFe8B376f8cbA603B97119'
+]
+[18:17:14] funding 0x5A56e0C4c46d89896Cc56155c7ca9E1cc2Aee0A7
+[18:17:38] funding 0xc73DA6d90Eb313A5556a002a34adA57dec17694e
+[18:17:50] funding 0xA4E8176d7E4796273721Ce68F3d55a76aD249130
+[18:18:04] funding 0x293aD26a9eee3Dc705aFe8B376f8cbA603B97119
+[18:27:57] room 0x7Cc689D3dA32DCadb0E66Af57C7E1D246613A57B tx 0x0ccb16d256a078e77e60e7f19df22adaaf960bb46805b8abe1d4e5544c7a3f40
+[18:29:38] joined 5 players -> boxes=12 cols=4 attempts=8
+[18:29:38]   ✔ PRD example H=4: B=12, A=8
+[18:30:02]   ✔ seeker chosen by FHE randomness: seat 2
+[18:30:26]   hider seat 0 submitted encrypted box
+[18:31:02]   hider seat 1 submitted encrypted box
+[18:31:25]   hider seat 3 submitted encrypted box
+[18:31:50]   hider seat 4 submitted encrypted box
+[18:31:50]   ✔ phase = Seeking after all hiders hid
+[18:32:03] hiders' final boxes (own decrypt): { '0': 5, '1': 6, '3': 9, '4': 0 }
+[18:32:03]   ✔ no-stacking: all final boxes distinct & in range
+[18:32:03]   ✔ first hider kept requested box 5; second was displaced obliviously
+[18:32:03]   ✔ ACL: seeker (position) cannot decrypt
+[18:32:04]   ✔ ACL: another hider (position) cannot decrypt
+[18:32:13] hider D used smoke
+[18:32:29]   ✔ attempt 0: targeted miss (hider 0 not in 0) — private
+[18:32:30]   ✔ ACL: uninvolved hider (search result) cannot decrypt
+[18:32:42]   ✔ attempt 1: open box 6 count = 1
+[18:32:46]   ✔ open box (hybrid) does not tag the hider
+[18:32:54]   ✔ attempt 2: targeted HIT hider 1 in 6
+[18:32:54]   ✔ attempt 2 carries a proximity hint
+[18:32:57]   ✔ proximity hint = 1 (expected 1, smoked hider excluded)
+[18:32:57]   ✔ move window opened automatically
+[18:33:45]   ✔ hider A moved adjacent 5 -> 4
+[18:33:48]   ✔ hider C's illegal far move silently failed
+[18:33:51]   ✔ found hider B is frozen
+[18:34:49]   ✔ move window closed -> Seeking
+[18:35:05]   ✔ attempt 3: x-ray count 1 (unfound only)
+[18:35:43]   ✔ attempt 4: found moved hider A at new box
+[18:35:57]   ✔ attempt 5: found hider C
+[18:35:57]   ✔ 2nd move window opened
+[18:38:07]   ✔ attempt 6: miss on D
+[18:38:14]   ✔ round ended -> AwaitingReveal
+[18:38:31] reveal tx 0x4be9a86b0f77730bbfc28ab9d47f6b399cc9b0801e324a40c2af8e2275a84442
+[18:38:31]   seat 0: { pos: 4, found: true, at: 5 } truth pos 4
+[18:38:31]   seat 1: { pos: 6, found: true, at: 3 } truth pos 6
+[18:38:32]   seat 3: { pos: 9, found: true, at: 6 } truth pos 9
+[18:38:32]   seat 4: { pos: 0, found: false, at: 0 } truth pos 0
+[18:38:32]   ✔ B: revealed found@3 at true box
+[18:38:33]   ✔ A: revealed found@5 at moved box
+[18:38:33]   ✔ C: found@6
+[18:38:33]   ✔ D: never found, revealed at true box
+[18:38:34]   ✔ hider scores: survived attempts / +10
+[18:38:34]   ✔ seeker score: 3 found x10 (not all found => no bonus)
+[18:38:34]   ✔ phase = Finished
+[18:38:37]   0xc73DA6d90Eb313A5556a002a34adA57dec17694e withdrew 0.0025 ETH
+[18:38:49]   0xA4E8176d7E4796273721Ce68F3d55a76aD249130 withdrew 0.001 ETH
+[18:39:02]   0x293aD26a9eee3Dc705aFe8B376f8cbA603B97119 withdrew 0.0015 ETH
+[18:39:02]   ✔ payouts sum to pot (0.005 ETH)
+[18:39:02]   ✔ room balance is 0 after all withdrawals
+[18:39:02] E2E COMPLETE — all assertions passed on Sepolia
+done

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hide and Seek">
+  <title>Hide and Seek</title>
+  <rect width="64" height="64" fill="#141210"/>
+  <g fill="none" stroke="#ebe6dc" stroke-width="1.25" stroke-linejoin="miter">
+    <rect x="10" y="10" width="44" height="44"/>
+    <path d="M24.667 10v44M39.333 10v44M10 24.667h44M10 39.333h44"/>
+  </g>
+  <rect x="24.667" y="24.667" width="14.667" height="14.667" fill="#e8a23a"/>
+  <path d="M31.999 28.2a3.8 3.8 0 0 0-3.8 3.8c0 2.1 1.7 3.8 3.8 3.8s3.8-1.7 3.8-3.8-1.7-3.8-3.8-3.8Z" fill="#141210"/>
+  <path d="M32 29.9v4.2" stroke="#e8a23a" stroke-width="1.25"/>
+</svg>

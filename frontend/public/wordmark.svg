@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" role="img" aria-label="Hide and Seek, confidential">
+  <title>Hide and Seek</title>
+  <g fill="none" stroke="#ebe6dc" stroke-width="1.25">
+    <rect x="10" y="10" width="44" height="44"/>
+    <path d="M24.667 10v44M39.333 10v44M10 24.667h44M10 39.333h44"/>
+  </g>
+  <rect x="24.667" y="24.667" width="14.667" height="14.667" fill="#e8a23a"/>
+  <path d="M32 28.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z" fill="#141210"/>
+  <text x="76" y="43" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="300" font-size="40" fill="#ebe6dc" letter-spacing="0.5">HIDE <tspan fill="#e8a23a">&amp;</tspan> SEEK</text>
+</svg>

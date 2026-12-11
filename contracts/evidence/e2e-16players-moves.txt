@@ -1,0 +1,22 @@
+[15:06:17] 16 wallets funded
+[15:06:17]   ✔ revert guard: createRoom BadConfig (minPlayers2) -> BadConfig
+[15:06:18]   ✔ revert guard: createRoom BadConfig (maxPlayers17) -> BadConfig
+[15:06:18]   ✔ revert guard: createRoom BadConfig (mult1) -> BadConfig
+[15:06:18]   ✔ revert guard: createRoom BadConfig (rounds0) -> BadConfig
+[15:06:19]   ✔ revert guard: createRoom BadConfig (proxNoEvery) -> BadConfig
+[15:06:19]   ✔ revert guard: createRoom BadConfig (pastDeadline) -> BadConfig
+[15:06:19]   ✔ revert guard: createRoom BadConfig (fixed0) -> BadConfig
+[15:06:20]   ✔ revert guard: createRoom WrongStake -> WrongStake
+[15:06:43] Room 2 (move @16) 0x847533861c9449E695BC51CEa8b72682F7Ecf31C
+[15:17:06]   ✔ move window open (16 players)
+[15:17:52]   gas move (no-stacking+adjacent, H=15): 1653464
+[15:17:57]   ✔ legal adjacent move 9 -> 10
+[15:18:30]   ✔ illegal move (occupied / non-adjacent) leaves hider in place
+[15:18:43]   ✔ revert guard: move twice in one window -> AlreadyDone
+[15:18:44]   ✔ revert guard: closeMoveWindow too early -> TooEarly
+
+GAS SUMMARY (real Sepolia, 16 players): {
+  "move (no-stacking+adjacent, H=15)": "1653464"
+}
+[15:18:44] LIMITS RUN COMPLETE — all assertions passed on Sepolia
+exit 0

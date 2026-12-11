@@ -1,0 +1,24 @@
+# secrets: never commit. Only *.example files are allowed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+keys.json
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# local tooling and logs
+.playwright-mcp/
+.hallmark/
+.claude/
+*.log
+.DS_Store
+Thumbs.db

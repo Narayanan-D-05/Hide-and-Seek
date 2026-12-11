@@ -1,0 +1,59 @@
+# 16-player full game on Sepolia (real transactions, real Zama relayer and key service).
+# Filtered: only passed assertions, gas figures and the final-boxes line are kept.
+# Stack traces from a transient relayer DNS error and from an overlapping second run were removed.
+
+[11:09:03]   ✔ revert guard: createRoom BadConfig (minPlayers2) -> BadConfig
+[11:09:03]   ✔ revert guard: createRoom BadConfig (maxPlayers17) -> BadConfig
+[11:09:03]   ✔ revert guard: createRoom BadConfig (mult1) -> BadConfig
+[11:09:03]   ✔ revert guard: createRoom BadConfig (rounds0) -> BadConfig
+[11:09:04]   ✔ revert guard: createRoom BadConfig (proxNoEvery) -> BadConfig
+[11:09:04]   ✔ revert guard: createRoom BadConfig (pastDeadline) -> BadConfig
+[11:09:04]   ✔ revert guard: createRoom BadConfig (fixed0) -> BadConfig
+[11:09:04]   ✔ revert guard: createRoom WrongStake -> WrongStake
+[11:09:45] Room 1 (16 players) 0x594589166066D57e74fd45b2E6476056fef40931
+[11:09:45]   ✔ revert guard: join twice (host) -> AlreadyJoined
+[11:09:45]   ✔ revert guard: join with wrong stake -> WrongStake
+[11:09:45]   ✔ revert guard: closeJoining too early -> TooEarly
+[11:09:46]   ✔ revert guard: hide before Hiding phase -> WrongPhase
+[11:10:16]   ✔ revert guard: 17th join -> RoomFull
+[11:10:39]   gas closeJoining(16): 589002
+[11:10:39]   ✔ 16 players: B=45 cols=7 A=30
+[11:10:53]   ✔ revert guard: non-hider (seeker) hides -> NotHider
+[11:10:53]   ✔ revert guard: autoHide before deadline -> TooEarly
+[11:11:37]   hider 1 gas 2153799
+[11:12:26]   hider 2 gas 2336486
+[11:12:50]   hider 3 gas 2589106
+[11:13:13]   hider 4 gas 2841711
+[11:13:39]   hider 5 gas 3094343
+[11:14:14]   hider 6 gas 3346944
+[11:14:39]   hider 7 gas 3599593
+[11:15:04]   hider 8 gas 3852219
+[11:15:27]   hider 9 gas 4104856
+[11:16:02]   hider 10 gas 4357482
+[11:16:53]   hider 11 gas 4610108
+[11:17:38]   hider 12 gas 4862735
+[11:18:03]   hider 13 gas 5115361
+[11:18:25]   hider 14 gas 5367916
+[11:18:50]   hider 15 gas 5642748
+[11:18:50]   ✔ all 15 hides succeeded under real HCU limits -> Seeking
+[11:19:07]   ✔ revert guard: double hide -> WrongPhase
+[11:19:07]   ✔ host is seat 0 (seeker, Rotation round 0)
+[11:19:16] final boxes: 13,21,16,7,17,15,20,10,14,19,11,9,8,12,18
+[11:19:16]   ✔ 15 hiders asked for box 7: all final boxes DISTINCT and in range
+[11:19:16]   ✔ one hider kept box 7
+[11:19:16]   ✔ revert guard: search by non-seeker -> NotSeeker
+[11:19:17]   ✔ revert guard: search self/seeker seat -> BadArgument
+[11:19:17]   ✔ revert guard: search box out of range -> BadArgument
+[11:19:17]   ✔ revert guard: skipTurn too early -> TooEarly
+[11:19:17]   ✔ revert guard: closeMoveWindow wrong phase -> WrongPhase
+[11:19:30]   gas search + proximity hint (H=15): 4024112
+[11:19:34]   ✔ search hit decrypted by seeker
+[11:19:36]   ✔ proximity hint over 14 unfound hiders = 1
+[11:19:43]   ✔ xray count = 1
+[11:19:50]   gas endSeeking (45 publicly-decryptable handles): 5478880
+[11:19:50]   ✔ reveal has 45 handles, all distinct: true
+[11:20:14]   gas submitReveal (15 hiders): 3918299
+[11:20:16]   ✔ revealed positions == each hider's own decrypt (15/15)
+[11:20:17]   ✔ seat 1 (targeted hit) revealed as found
+[11:20:17]   ✔ seat 2 (openBox in Hybrid = info only) not tagged
+[11:20:17]   ✔ Room 1 Finished

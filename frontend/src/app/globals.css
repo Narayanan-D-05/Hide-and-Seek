@@ -1,0 +1,107 @@
+/* Hallmark · genre: atmospheric · theme: darkroom (amber) · shape: app + landing · states: 8 · contrast: pass · v2.0.0 */
+/* critique: a confidential game must look like a room with the lights off, so the page is print-black, hairline type and one amber beam; the beam is the only colour and it lights a control or a number, never a section. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+:root {
+  --color-paper: oklch(12.5% 0.008 55);
+  --color-paper-2: oklch(16% 0.009 55);
+  --color-paper-3: oklch(20.5% 0.01 55);
+  --color-ink: oklch(92% 0.012 78);
+  --color-ink-2: oklch(80% 0.012 75);
+  --color-muted: oklch(66% 0.012 65);
+  --color-rule: oklch(29% 0.01 55);
+  --color-signal: oklch(73% 0.15 58);
+  --color-accent: var(--color-signal);
+  --color-accent-deep: oklch(50% 0.11 52);
+  --color-accent-ink: oklch(12.5% 0.008 55);
+  --color-focus: oklch(73% 0.15 58);
+  --color-ghost: oklch(50% 0.012 55);
+  --color-good: oklch(76% 0.13 160);
+  --color-bad: oklch(66% 0.17 28);
+
+  --font-display: var(--font-sofia), "Sofia Sans Extra Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-body: var(--font-barlow), "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-card: 0;
+  --rule-hair: 1px;
+  --tracking-display: -0.005em;
+  --grain: 0.07;
+
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 112px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem;
+  --text-title: 2rem; --text-section: 3.75rem; --text-poster: clamp(4rem, 11vw, 9.5rem);
+  --measure: 66ch; --container: 1240px; --gutter: clamp(20px, 4vw, 48px);
+  --dur: 180ms; --dur-long: 700ms; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html, body { overflow-x: clip; }
+html { color-scheme: dark; background: var(--color-paper); scrollbar-color: var(--color-rule) var(--color-paper); }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-md) / 1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
+
+h1, h2, .figure { font-family: var(--font-display); font-weight: 200; text-transform: uppercase; line-height: 1; letter-spacing: var(--tracking-display); margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h3, h4 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 1; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: var(--text-poster); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); }
+h4 { font-size: var(--text-xl); }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur) var(--ease); }
+a:hover { text-decoration-color: var(--color-accent); }
+.muted { color: var(--color-muted); }
+.small { font-size: var(--text-sm); }
+.mono { font-family: var(--font-mono); font-size: 0.9em; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.rule { border: 0; border-top: var(--rule-hair) solid var(--color-rule); margin: 0; }
+
+/* controls: the pair is a 1px ink outline beside an amber fill */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font: 400 var(--text-lg) / 1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; text-decoration: none; transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.btn:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--sm { min-height: 36px; padding: 0 var(--space-md); font-size: var(--text-md); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+.btn--quiet { border-color: var(--color-rule); color: var(--color-ink-2); }
+
+.field { display: grid; gap: var(--space-xs); }
+.field > span { color: var(--color-muted); font-size: var(--text-sm); }
+.input, .select { min-height: 44px; padding: 0 var(--space-md); background: var(--color-paper); color: var(--color-ink); border: var(--rule-hair) solid var(--color-muted); border-radius: 0; font: 400 var(--text-md) / 1 var(--font-body); width: 100%; }
+.input:focus-visible, .select:focus-visible { outline-offset: 0; }
+
+.well { background: var(--color-paper-2); }
+.grained { position: relative; isolation: isolate; }
+.grained::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 200px 200px; }
+
+/* Astryx sits inside .hs-root: map its tokens onto the Darkroom palette so both systems read as one */
+.hs-root {
+  --color-background-body: var(--color-paper);
+  --color-background-surface: var(--color-paper-2);
+  --color-background-card: var(--color-paper-2);
+  --color-background-popover: var(--color-paper-3);
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-ink-2);
+  --color-border: var(--color-rule);
+  --color-border-emphasized: var(--color-rule);
+  --color-accent: var(--color-signal);
+  --color-text-accent: var(--color-signal);
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
