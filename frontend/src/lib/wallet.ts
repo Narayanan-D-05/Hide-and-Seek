@@ -36,6 +36,7 @@ export const useWallet = create<WalletState>((set) => ({
       }
       const client = createWalletClient({ account: addr, chain, transport: custom(eth) });
       localStorage.setItem(KEY, "injected");
+      followWallet();
       set({ address: addr, client, kind: "injected", error: undefined });
     } catch (e) {
       set({ error: (e as Error).message });
@@ -59,6 +60,21 @@ export const useWallet = create<WalletState>((set) => ({
     set({ address: undefined, client: undefined, kind: undefined });
   },
 }));
+
+let listening = false;
+/** Follow the wallet when the user switches account or network in MetaMask, instead of acting as the old account. */
+function followWallet() {
+  const eth = window.ethereum as (Eip1193 & { on?: (e: string, f: (...a: never[]) => void) => void }) | undefined;
+  if (listening || !eth?.on) return;
+  listening = true;
+  eth.on("accountsChanged", ((accounts: Address[]) => {
+    const s = useWallet.getState();
+    if (s.kind !== "injected") return;
+    if (!accounts.length) return s.disconnect();
+    s.connectInjected();
+  }) as never);
+  eth.on("chainChanged", (() => { const s = useWallet.getState(); if (s.kind === "injected") s.connectInjected(); }) as never);
+}
 
 /** Restore a previous session on page load. */
 export function restoreWallet() {
