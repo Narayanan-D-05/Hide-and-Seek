@@ -5,6 +5,27 @@ Version: 1.0 (draft) · Owner: Khalid
 
 ---
 
+## As built (v1)
+
+**Live:** [hide-and-seek-chi.vercel.app](https://hide-and-seek-chi.vercel.app/) on Sepolia. The full write-up, with screenshots and diagrams, is in [README.md](README.md). The spec below is the original plan; where the two differ, this section is right.
+
+![Seeker view from a real match](docs/images/seeking-seeker.jpg)
+
+| Topic | Original plan | What was built |
+|---|---|---|
+| Publishing hits (9.6) | Publish confirmed hits, using `select(hit, box, 255)` to hide misses | Nothing is published per search. The box is public, so any published value would reveal hit or miss. Everything stays private until the reveal |
+| Public decryption | `confirmSearch` / `submitReveal` | Only the seeker draw and the round reveal use public decryption, checked with `FHE.checkSignatures` |
+| Ending a round (9.10) | Ends when all hiders are found | The contract cannot know that (found flags are encrypted). The seeker ends it, attempts run out, or idle turns are skipped |
+| Open box (9.7) | Count only | Pure open-box mode also finds everyone in the box; hybrid mode only counts |
+| Contracts (9.2) | Factory, room, `BoardLib`, `SeekerSelector`, `PrizePool` | `HideSeekFactory` and `HideSeekRoom` |
+| Extensions (14) | Optional | X-ray and smoke power-ups |
+| Stake | ETH or confidential token | Sepolia ETH, paid 50 / 30 / 20 to the top three |
+| Testing (13) | Mock-mode unit tests plus Sepolia | Sepolia only, with real transactions |
+| Frontend (10) | wagmi, wallet kit, Framer Motion | Next.js, viem, a browser wallet, Three.js |
+| Stuck rooms | Not specified | Anyone can cancel and refund after 2 days without progress |
+
+---
+
 > ## ⚠️ REMINDER — UI
 > **Get a good-looking UI template and build the UI on it.** Don't hand-roll styles. You need a board/grid view, player avatars, a timer, modals, toasts and a results screen. Choose a template that has these and re-skin it (e.g. a "mysterious house / crates in a warehouse" theme).
 
